@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #070808;
+
+  --card: #ffffff;
+  --card-foreground: #070808;
+
+  --primary: #303236;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f5f6f7;
+  --secondary-foreground: #070808;
+
+  --muted: #f5f6f7;
+  --muted-foreground: #84888c;
+
+  --accent: #0068ff;
+  --accent-foreground: #ffffff;
+
+  --destructive: #f7594b;
+  --destructive-foreground: #ffffff;
+
+  --border: #dfe0e2;
+  --ring: #0068ff;
+
+  --green: #2bc287;
+  --warning: #ff9447;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #070808;
+  --sidebar-primary: #303236;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0068ff;
+  --sidebar-border: #dfe0e2;
+
+  --radius: 8px;
+  --radius-card: 12px;
+  --radius-button: 999px;
+  --radius-input: 6px;
+
+  --elevation-sm: 0px 10px 16px -8px rgba(0, 0, 0, 0.08),
+    0px 12px 30px 0px rgba(0, 0, 0, 0.12);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Switzer', 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+  }
+}
+
+@layer components {
+  .text-h4-bold {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .text-c1-regular {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  .text-b2-regular {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+}
+
+@keyframes scanBeam {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+@keyframes searchIconIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scanBar {
+  from { width: 10%; }
+  to { width: 88%; }
+}
+
+@keyframes pageExit {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98) translateY(-12px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(16px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+.page-exit {
+  animation: pageExit 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.page-enter {
+  animation: pageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
